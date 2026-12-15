@@ -1,6 +1,9 @@
 # A proof of the Erdős–Nešetřil conjecture for large $\Delta$
 
-This repository contains the certificate for Proposition 3.5 of the paper and two independent programs that verify it.
+This repository contains the exact rational certificate for Proposition 3.5 of
+*A proof of the Erdős–Nešetřil conjecture for large $\Delta$*, by Ramon I. Garcia,
+Bernard Lidický and Abhishek Methuku. Two independent Python programs check the
+identity in Claim 3.4. Proposition 3.5 follows by applying Lemma 3.3.
 
 **Paper abstract**
 
@@ -18,7 +21,7 @@ $$
 
 Each $Q_j$ is a nonnegative rational combination of outer products $vv^{\mathsf T}$ of integer vectors. The residual is zero on the 259 pentagon patterns and at most $-\delta$ on the other 47,644 patterns, where the exact value $\delta \approx 0.0002998718$ is recorded in both certificate files.
 
-The SHA-256 digest of the ZIP is in [SHA256SUMS](SHA256SUMS). On macOS or Linux, from a checkout of this repository, run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`. On Windows, use `Get-FileHash .\EN_exact_certificate_and_data.zip -Algorithm SHA256` in PowerShell and compare the digest with the published value.
+The [archive cited in the paper](https://github.com/methuku-git-hub/erdos-nesetril-certificate/tree/eb1734a8ab5c4a1798afe252eeff59ba65840e30) has the same SHA-256 digest as the ZIP here. See [SHA256SUMS](SHA256SUMS). On macOS or Linux, from a checkout of this repository, run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`. On Windows, use `Get-FileHash .\EN_exact_certificate_and_data.zip -Algorithm SHA256` in PowerShell and compare the digest with the published value.
 
 ## Verify the certificate
 
@@ -31,10 +34,24 @@ python verify.py
 
 If your Python 3 command is `python3` or `py`, use that command on both lines. Use a virtual environment if your system manages Python packages. No optimisation solver, search run or Lean installation is needed for this check.
 
-The script checks the files against the manifest inside the archive, and checks the potential, the slack bound, the types and flags and the dimensions of the data. It then runs the two exact checks. Look for two lines beginning with `CERTIFICATE VERIFIED` and a final `BOTH CHECKS PASSED`. A run takes several minutes.
+The script checks the files against the manifest inside the archive, then checks the potential, the slack bound, the types, the flags and the dimensions of the data. It then runs the two exact checks. Look for two lines beginning with `CERTIFICATE VERIFIED` and a final `BOTH CHECKS PASSED`. The checks can take several minutes.
 
 The README inside the archive explains how to run the two programs separately, how to compare the two generators coefficient by coefficient, and the data formats.
 
 ## Lean formalization
 
-The [Lean project](https://github.com/methuku-git-hub/erdos-nesetril-lean) formalizes the weighted inequality and Theorem 1.2. It replays the previous release of this certificate (commit `e6f11be446292d313907664313ac63e169131d22`). That release contains, in addition, 144 lists of flags whose matrices vanish identically, and in 70 lists it keeps inactive positions without an active neighbour. Removing them changes no coefficient, so both releases prove the same inequality.
+The [Lean proof of Proposition 3.5 and Theorem 1.2](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/ENPalomar/Solution.lean)
+uses the same weighted inequality. [Theorem 1.3](https://github.com/methuku-git-hub/erdos-nesetril-lean/blob/2928ef5789f42bd9859f6dc562f6d54288f79431/EN.lean)
+uses it to bound the fractional strong chromatic index and the size of a strong
+clique.
+
+The 207 contributing lists retain their original indices in Lean, leaving
+144 indices unused. In 70 lists the Lean data retain redundant positions.
+To obtain the lists in this archive, delete inactive positions with no active
+neighbour. When two flags become identical, add their coordinates in each
+integer vector. This preserves the sum of squares.
+
+The [comparison programs](https://github.com/methuku-git-hub/erdos-nesetril-lean/tree/2928ef5789f42bd9859f6dc562f6d54288f79431/paper-checks)
+check the correspondence between the two representations. The
+[Lean repository](https://github.com/methuku-git-hub/erdos-nesetril-lean#building)
+gives the build instructions.
